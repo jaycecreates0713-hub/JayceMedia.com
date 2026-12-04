@@ -1,0 +1,586 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="JAYCE MEDIA turns ideas into visual experiences through commercial video editing, AI video production, AI photo transformations and graphic design.">
+  <meta property="og:title" content="JAYCE MEDIA — Ideas Become Visual Experiences">
+  <meta property="og:description" content="Creative video, AI visuals and graphic design by JAYCE MEDIA.">
+  <meta property="og:type" content="website">
+  <title>JAYCE MEDIA — Ideas Become Visual Experiences</title>
+  <link rel="icon" href="./jayce-media-logo.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #d71920;
+      --red-dark: #b51218;
+      --ink: #171717;
+      --muted: #686868;
+      --line: #e9e9e9;
+      --soft: #f7f7f7;
+      --white: #fff;
+      --radius: 22px;
+      --shadow: 0 18px 55px rgba(18,18,18,.08);
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body { margin: 0; color: var(--ink); background: var(--white); font-family: "DM Sans", sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    img, video { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin: 0 auto; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--red); text-transform: uppercase; font-size: .76rem; font-weight: 800; letter-spacing: .16em; }
+    .eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--red); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: Manrope, sans-serif; letter-spacing: -.045em; }
+    h1 { font-size: clamp(3rem, 7.3vw, 6.2rem); line-height: .99; margin: 21px 0 22px; font-weight: 800; }
+    h2 { font-size: clamp(2rem, 4.4vw, 3.5rem); line-height: 1.08; margin: 14px 0 15px; }
+    h3 { line-height: 1.2; }
+    .accent { color: var(--red); }
+    .muted { color: var(--muted); }
+    .section { padding: 96px 0; }
+    .section-head { max-width: 690px; margin-bottom: 36px; }
+    .section-head p { color: var(--muted); font-size: 1.04rem; max-width: 590px; margin-bottom: 0; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 22px; border: 1.5px solid var(--red); border-radius: 999px; font-weight: 700; font-size: .94rem; transition: transform .2s ease, background .2s ease, color .2s ease, box-shadow .2s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: white; background: var(--red); box-shadow: 0 9px 22px rgba(215,25,32,.16); }
+    .btn-primary:hover { background: var(--red-dark); box-shadow: 0 12px 26px rgba(215,25,32,.22); }
+    .btn-outline { color: var(--red); background: transparent; }
+    .btn-outline:hover { color: white; background: var(--red); }
+    .arrow { font-size: 1.05rem; line-height: 1; }
+
+    /* Navigation */
+    .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.94); border-bottom: 1px solid rgba(20,20,20,.07); backdrop-filter: blur(14px); }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 174px; }
+    .brand img { width: 50px; height: 50px; object-fit: contain; }
+    .brand-word { font-family: Manrope, sans-serif; font-weight: 800; font-size: 1.02rem; letter-spacing: .04em; line-height: 1.05; }
+    .brand-word small { display: block; font-size: .62rem; letter-spacing: .29em; font-weight: 700; margin-top: 4px; }
+    .nav-links { display: flex; align-items: center; gap: clamp(17px, 2.5vw, 32px); color: #454545; font-size: .9rem; font-weight: 600; }
+    .nav-links a:not(.btn):hover { color: var(--red); }
+    .nav-links .btn { min-height: 43px; padding: 0 18px; font-size: .87rem; }
+    .menu-toggle { display: none; border: 1px solid var(--line); width: 44px; height: 44px; border-radius: 50%; background: white; color: var(--ink); font-size: 1.35rem; cursor: pointer; }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; padding: 92px 0 78px; }
+    .hero::before { content: ""; position: absolute; width: 560px; height: 560px; border-radius: 50%; right: -240px; top: -230px; background: radial-gradient(circle, rgba(215,25,32,.11), rgba(215,25,32,0) 68%); pointer-events: none; }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: 48px; }
+    .hero-copy { max-width: 690px; }
+    .hero-copy h1 span { display: block; }
+    .hero-copy p { max-width: 590px; color: var(--muted); font-size: clamp(1.04rem, 1.5vw, 1.16rem); margin-bottom: 28px; }
+    .hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .hero-note { display: flex; align-items: center; gap: 10px; color: #696969; font-size: .86rem; margin-top: 27px; }
+    .hero-note i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 5px rgba(215,25,32,.1); }
+    .hero-visual { position: relative; min-height: 430px; display: grid; place-items: center; }
+    .hero-frame { width: min(100%, 470px); aspect-ratio: 1 / 1; border-radius: 38px; background: linear-gradient(145deg,#fff 10%,#f3f3f3 100%); border: 1px solid #eee; display: grid; place-items: center; box-shadow: var(--shadow); overflow: hidden; }
+    .hero-frame img { width: 78%; height: 78%; object-fit: contain; filter: drop-shadow(0 20px 24px rgba(0,0,0,.08)); }
+    .floating-label { position: absolute; right: 0; bottom: 42px; background: white; padding: 16px 19px; border-radius: 16px; box-shadow: 0 12px 35px rgba(0,0,0,.1); font-size: .84rem; font-weight: 700; }
+    .floating-label strong { display: block; font-family: Manrope,sans-serif; font-size: 1.12rem; }
+    .hero-stamp { position: absolute; left: 0; top: 50px; width: 88px; height: 88px; border: 1px solid rgba(215,25,32,.3); color: var(--red); border-radius: 50%; display: grid; place-items: center; text-align: center; font-size: .68rem; letter-spacing: .12em; font-weight: 800; transform: rotate(-12deg); background: rgba(255,255,255,.92); }
+
+    /* Brand strip */
+    .brand-strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 19px 0; background: #fff; }
+    .strip-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+    .strip-inner span { color: #777; text-transform: uppercase; font-size: .72rem; letter-spacing: .13em; font-weight: 800; }
+    .strip-items { display: flex; align-items: center; flex-wrap: wrap; gap: 13px 28px; color: #393939; font-family: Manrope,sans-serif; font-weight: 800; font-size: .84rem; }
+    .strip-items b { color: var(--red); font-size: .6rem; }
+
+    /* Services */
+    .services { background: var(--soft); }
+    .service-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+    .service-card { min-height: 238px; padding: 25px 23px; background: white; border: 1px solid #ededed; border-radius: var(--radius); transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+    .service-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: rgba(215,25,32,.28); }
+    .service-icon { width: 47px; height: 47px; display: grid; place-items: center; border-radius: 15px; background: #fff1f1; color: var(--red); font-size: 1.28rem; margin-bottom: 26px; }
+    .service-card h3 { font-size: 1.08rem; margin-bottom: 9px; }
+    .service-card p { color: var(--muted); font-size: .9rem; margin: 0; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 78px; }
+    .about-mark { min-height: 330px; border-radius: 30px; background: #f7f7f7; display: grid; place-items: center; position: relative; overflow: hidden; }
+    .about-mark::before,.about-mark::after { content: ""; position: absolute; border: 1px solid rgba(215,25,32,.22); border-radius: 50%; width: 310px; height: 310px; }
+    .about-mark::after { width: 390px; height: 390px; }
+    .about-mark img { position: relative; z-index: 1; width: 190px; height: 190px; object-fit: contain; }
+    .about-copy p { color: var(--muted); font-size: 1.02rem; }
+    .about-points { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; margin-top: 24px; }
+    .about-point { display: flex; gap: 10px; align-items: flex-start; color: #343434; font-weight: 600; font-size: .9rem; }
+    .check { flex: 0 0 21px; width: 21px; height: 21px; display: grid; place-items: center; border-radius: 50%; background: #fff0f0; color: var(--red); font-size: .75rem; margin-top: 2px; }
+
+    /* Portfolio */
+    .portfolio { background: #fbfbfb; }
+    .portfolio-top { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 32px; }
+    .portfolio-top .section-head { margin-bottom: 0; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .filter-btn { border: 1px solid #e4e4e4; color: #5b5b5b; background: white; border-radius: 999px; padding: 9px 15px; font-size: .83rem; font-weight: 700; cursor: pointer; transition: .2s ease; }
+    .filter-btn:hover,.filter-btn.active { border-color: var(--red); color: var(--red); background: #fff5f5; }
+    .work-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .work-card { background: white; border: 1px solid #eaeaea; border-radius: 19px; overflow: hidden; transition: transform .22s ease, box-shadow .22s ease; }
+    .work-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.08); }
+    .video-wrap { background: #111; position: relative; }
+    .video-wrap video { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #111; }
+    .video-wrap.portrait video { aspect-ratio: 4 / 5; object-fit: contain; }
+    .work-info { padding: 17px 18px 19px; }
+    .work-type { color: var(--red); text-transform: uppercase; letter-spacing: .11em; font-size: .66rem; font-weight: 800; }
+    .work-info h3 { font-size: 1.05rem; margin: 6px 0 4px; }
+    .work-info p { margin: 0; color: var(--muted); font-size: .84rem; }
+    .portfolio-subhead { display: flex; justify-content: space-between; align-items: end; margin: 55px 0 20px; gap: 20px; }
+    .portfolio-subhead h3 { font-size: 1.55rem; margin: 0 0 4px; }
+    .portfolio-subhead p { color: var(--muted); font-size: .9rem; margin: 0; }
+    .image-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+    .image-card { position: relative; border: 0; background: #eee; padding: 0; overflow: hidden; border-radius: 16px; cursor: zoom-in; min-width: 0; }
+    .image-card img { width: 100%; height: 280px; object-fit: cover; transition: transform .35s ease; }
+    .image-card:hover img { transform: scale(1.045); }
+    .image-card span { position: absolute; left: 11px; bottom: 11px; color: white; background: rgba(0,0,0,.63); backdrop-filter: blur(8px); border-radius: 999px; padding: 6px 10px; font-size: .7rem; font-weight: 700; }
+    .graphics-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .graphic-card img { width: 100%; height: 335px; object-fit: cover; object-position: top center; }
+    .graphic-card span { font-size: .78rem; }
+    .work-card[hidden], .image-card[hidden], .graphic-card[hidden] { display: none !important; }
+
+    /* CTA and footer */
+    .contact-section { padding: 92px 0; }
+    .contact-panel { position: relative; overflow: hidden; background: var(--ink); color: white; border-radius: 30px; padding: clamp(32px,6vw,68px); display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .contact-panel::after { content: ""; position: absolute; width: 370px; height: 370px; border-radius: 50%; border: 1px solid rgba(255,255,255,.12); right: 8%; top: -225px; box-shadow: 0 0 0 35px rgba(255,255,255,.025),0 0 0 70px rgba(255,255,255,.02); }
+    .contact-panel > * { position: relative; z-index: 1; }
+    .contact-panel .eyebrow { color: #ff767a; }
+    .contact-panel .eyebrow::before { background: #ff767a; }
+    .contact-panel h2 { max-width: 650px; margin-bottom: 12px; }
+    .contact-panel p { color: #c7c7c7; max-width: 550px; margin: 0; }
+    .contact-panel .btn { flex: 0 0 auto; }
+    footer { border-top: 1px solid var(--line); padding: 27px 0; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; color: #777; font-size: .84rem; }
+    .footer-brand { display: flex; align-items: center; gap: 9px; color: var(--ink); font-weight: 800; font-family: Manrope,sans-serif; }
+    .footer-brand img { width: 33px; height: 33px; object-fit: contain; }
+    .footer-inner a { color: var(--red); font-weight: 700; }
+
+    /* Lightbox */
+    dialog { border: 0; border-radius: 18px; padding: 12px; width: min(92vw,900px); max-width: 900px; max-height: 92vh; background: white; box-shadow: 0 25px 90px rgba(0,0,0,.35); }
+    dialog::backdrop { background: rgba(10,10,10,.78); backdrop-filter: blur(4px); }
+    dialog img { max-height: calc(92vh - 60px); width: 100%; object-fit: contain; border-radius: 10px; }
+    .dialog-close { display: flex; justify-content: flex-end; margin-bottom: 6px; }
+    .dialog-close button { border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; background: white; cursor: pointer; font-weight: 700; }
+
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr .8fr; gap: 20px; }
+      .hero-visual { min-height: 360px; }
+      .service-grid { grid-template-columns: repeat(2,1fr); }
+      .work-grid { grid-template-columns: repeat(2,1fr); }
+      .image-grid { grid-template-columns: repeat(3,1fr); }
+      .about-grid { gap: 42px; }
+      .portfolio-top { display: block; }
+      .filters { justify-content: flex-start; margin-top: 24px; }
+    }
+    @media (max-width: 700px) {
+      .container { width: min(100% - 32px, var(--max)); }
+      .section { padding: 72px 0; }
+      .nav { min-height: 68px; }
+      .brand { min-width: unset; }
+      .brand img { width: 44px; height: 44px; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 18px 22px 22px; background: white; border-bottom: 1px solid var(--line); box-shadow: 0 18px 25px rgba(0,0,0,.06); align-items: stretch; flex-direction: column; gap: 16px; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 4px 0; }
+      .nav-links .btn { width: 100%; }
+      .hero { padding: 62px 0 55px; }
+      .hero-grid { display: flex; flex-direction: column; align-items: stretch; gap: 30px; }
+      .hero-copy h1 { font-size: clamp(2.8rem, 14vw, 4.25rem); }
+      .hero-copy p { font-size: 1rem; }
+      .hero-visual { min-height: 0; padding: 0 10px 20px; }
+      .hero-frame { width: min(100%,360px); border-radius: 28px; }
+      .hero-stamp { left: -2px; top: 20px; width: 72px; height: 72px; font-size: .57rem; }
+      .floating-label { right: -2px; bottom: 31px; padding: 12px 14px; font-size: .74rem; }
+      .floating-label strong { font-size: 1rem; }
+      .strip-inner { justify-content: center; text-align: center; }
+      .strip-items { justify-content: center; }
+      .service-grid { gap: 11px; }
+      .service-card { min-height: 220px; padding: 19px 16px; }
+      .service-icon { margin-bottom: 19px; }
+      .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      .about-mark { min-height: 250px; }
+      .about-mark img { width: 155px; height: 155px; }
+      .about-points { grid-template-columns: 1fr; }
+      .filters { gap: 7px; }
+      .filter-btn { padding: 8px 12px; font-size: .77rem; }
+      .work-grid { grid-template-columns: 1fr; gap: 15px; }
+      .work-info { padding: 15px 16px 17px; }
+      .video-wrap.portrait video { aspect-ratio: 9 / 16; max-height: 520px; }
+      .image-grid { grid-template-columns: repeat(2,1fr); gap: 10px; }
+      .image-card img { height: 235px; }
+      .graphics-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .graphic-card img { height: 245px; }
+      .portfolio-subhead { margin-top: 42px; }
+      .contact-section { padding: 65px 0; }
+      .contact-panel { flex-direction: column; align-items: flex-start; border-radius: 23px; }
+      .contact-panel .btn { width: 100%; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 390px) {
+      .service-card { min-height: 235px; }
+      .image-card img { height: 200px; }
+      .graphic-card img { height: 210px; }
+      .hero-actions .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="JAYCE MEDIA home">
+        <img src="./jayce-media-logo.webp" alt="JAYCE MEDIA logo">
+        <span class="brand-word">JAYCE<small>MEDIA</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#portfolio">Portfolio</a>
+        <a class="btn btn-primary" href="https://wa.me/2347067167619?text=Hello%20JAYCE%20MEDIA%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">Start a Project <span class="arrow">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Creative visuals. Clear storytelling.</span>
+          <h1>Ideas become <span class="accent">visual</span> experiences.</h1>
+          <p>JAYCE MEDIA creates engaging videos and digital visuals for brands, businesses and individuals—from commercial edits to AI-powered creative work.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#portfolio">Explore the Portfolio <span class="arrow">↗</span></a>
+            <a class="btn btn-outline" href="https://wa.me/2347067167619?text=Hello%20JAYCE%20MEDIA%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">Let's Talk</a>
+          </div>
+          <div class="hero-note"><i></i> Video editing · AI visuals · Graphic design</div>
+        </div>
+        <div class="hero-visual" aria-label="JAYCE MEDIA brand identity">
+          <div class="hero-frame"><img src="./jayce-media-logo.webp" alt="JAYCE MEDIA camera logo"></div>
+          <div class="hero-stamp">IDEAS<br>INTO<br>IMPACT</div>
+          <div class="floating-label"><strong>JAYCE MEDIA</strong>Ideas Become Visual Experiences</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="brand-strip" aria-label="Creative services">
+      <div class="container strip-inner">
+        <span>Creative services</span>
+        <div class="strip-items"><span>VIDEO EDITING</span><b>✦</b><span>AI PRODUCTION</span><b>✦</b><span>PHOTO EDITING</span><b>✦</b><span>GRAPHIC DESIGN</span></div>
+      </div>
+    </div>
+
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">What we create</span>
+          <h2>Creative services built around <span class="accent">your ideas.</span></h2>
+          <p>From a single visual to a complete promotional piece, explore the creative services available through JAYCE MEDIA.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">▶</div>
+            <h3>Video Editing &amp; Production</h3>
+            <p>Promotional adverts, product videos, social media edits and engaging visual storytelling.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">✦</div>
+            <h3>AI Video Production</h3>
+            <p>AI-assisted adverts, creative concepts, storytelling videos and digital content.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">◎</div>
+            <h3>AI Photo Editing</h3>
+            <p>Creative photo transformations, portrait enhancements and pencil-sketch effects.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">▧</div>
+            <h3>Graphics &amp; Visual Design</h3>
+            <p>Flyers and digital graphics designed to communicate clearly and catch attention.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-mark"><img src="./jayce-media-logo.webp" alt="JAYCE MEDIA logo"></div>
+        <div class="about-copy">
+          <span class="eyebrow">A little about us</span>
+          <h2>Making ideas <span class="accent">seen and felt.</span></h2>
+          <p>JAYCE MEDIA is an independent creative brand focused on turning ideas into engaging visual content. The work brings together video editing, AI-powered creativity, photo transformations and graphic design.</p>
+          <p>Every project is an opportunity to tell a story, present an idea or help a brand connect with its audience through visuals.</p>
+          <div class="about-points">
+            <div class="about-point"><span class="check">✓</span><span>Creative, story-led content</span></div>
+            <div class="about-point"><span class="check">✓</span><span>Digital and social-first visuals</span></div>
+            <div class="about-point"><span class="check">✓</span><span>Video and AI-assisted production</span></div>
+            <div class="about-point"><span class="check">✓</span><span>Design tailored to each brief</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section portfolio" id="portfolio">
+      <div class="container">
+        <div class="portfolio-top">
+          <div class="section-head">
+            <span class="eyebrow">Selected work</span>
+            <h2>A look at what <span class="accent">we create.</span></h2>
+            <p>Explore selected commercial edits, AI video concepts, photo transformations and graphic design samples.</p>
+          </div>
+          <div class="filters" role="group" aria-label="Filter portfolio">
+            <button class="filter-btn active" data-filter="all" aria-pressed="true">All work</button>
+            <button class="filter-btn" data-filter="commercial" aria-pressed="false">Commercial video</button>
+            <button class="filter-btn" data-filter="ai-video" aria-pressed="false">AI video</button>
+            <button class="filter-btn" data-filter="ai-photo" aria-pressed="false">AI photo</button>
+            <button class="filter-btn" data-filter="graphics" aria-pressed="false">Graphics</button>
+          </div>
+        </div>
+
+        <div class="work-grid" id="videoWork">
+          <article class="work-card" data-category="commercial">
+            <div class="video-wrap portrait"><video controls preload="none" playsinline poster="./aaronice-prime-academy.jpg" aria-label="Aaronice Prime Academy promotional video"><source src="./aaronice-prime-academy.mp4" type="video/mp4">Your browser does not support HTML video.</video></div>
+            <div class="work-info"><span class="work-type">Commercial advert</span><h3>Aaronice Prime Academy</h3><p>Promotional video for a technology training academy.</p></div>
+          </article>
+          <article class="work-card" data-category="commercial">
+            <div class="video-wrap"><video controls preload="none" playsinline poster="./audacia-properties.jpg" aria-label="Audacia Properties promotional video"><source src="./audacia-properties.mp4" type="video/mp4">Your browser does not support HTML video.</video></div>
+            <div class="work-info"><span class="work-type">Commercial advert</span><h3>Audacia Properties</h3><p>Real-estate promotional video edit.</p></div>
+          </article>
+          <article class="work-card" data-category="commercial">
+            <div class="video-wrap"><video controls preload="none" playsinline poster="./bigi-product-advert.jpg" aria-label="Bigi product advert"><source src="./bigi-product-advert.mp4" type="video/mp4">Your browser does not support HTML video.</video></div>
+            <div class="work-info"><span class="work-type">Commercial advert</span><h3>Bigi Product Advert</h3><p>Bright, product-focused beverage advert edit.</p></div>
+          </article>
+          <article class="work-card" data-category="commercial">
+            <div class="video-wrap"><video controls preload="none" playsinline poster="./nivea-men-deep-impact.jpg" aria-label="NIVEA Men Deep Impact advert"><source src="./nivea-men-deep-impact.mp4" type="video/mp4">Your browser does not support HTML video.</video></div>
+            <div class="work-info"><span class="work-type">Commercial advert</span><h3>NIVEA Men Deep Impact</h3><p>Men's grooming product advert concept.</p></div>
+          </article>
+          <article class="work-card" data-category="commercial">
+            <div class="video-wrap"><video controls preload="none" playsinline poster="./suleiman-fabrication.jpg" aria-label="Suleiman Fabrication promotional video"><source src="./suleiman-fabrication.mp4" type="video/mp4">Your browser does not support HTML video.</video></div>
+            <div class="work-info"><span class="work-type">Commercial advert</span><h3>Suleiman Fabrication</h3><p>Promotional edit highlighting fabrication work and equipment.</p></div>
+          </article>
+          <article class="work-card" data-category="commercial">
+            <div class="video-wrap portrait"><video controls preload="none" playsinline poster="./blossom-eventz.jpg" aria-label="Blossom Eventz event promotional video"><source src="./blossom-eventz.mp4" type="video/mp4">Your browser does not support HTML video.</video></div>
+            <div class="work-info"><span class="work-type">Spec advert</span><h3>Blossom Eventz</h3><p>Event promotional video concept showcasing event visuals and atmosphere.</p></div>
+          </article>
+          <article class="work-card" data-category="ai-video">
+            <div class="video-wrap"><video controls preload="none" playsinline poster="./ai-motivational-short.jpg" aria-label="AI motivational short"><source src="./ai-motivational-short.mp4" type="video/mp4">Your browser does not support HTML video.</video></div>
+            <div class="work-info"><span class="work-type">AI video</span><h3>Motivational Short</h3><p>AI-assisted motivational video concept.</p></div>
+          </article>
+          <article class="work-card" data-category="ai-video">
+            <div class="video-wrap"><video controls preload="none" playsinline poster="./ai-skincare-concept.jpg" aria-label="AI skincare advert concept"><source src="./ai-skincare-concept.mp4" type="video/mp4">Your browser does not support HTML video.</video></div>
+            <div class="work-info"><span class="work-type">AI video</span><h3>Skincare Advert Concept</h3><p>AI-assisted beauty and skincare video concept.</p></div>
+          </article>
+          <article class="work-card" data-category="ai-video">
+            <div class="video-wrap"><video controls preload="none" playsinline poster="./ai-storytelling-short.jpg" aria-label="AI storytelling short"><source src="./ai-storytelling-short.mp4" type="video/mp4">Your browser does not support HTML video.</video></div>
+            <div class="work-info"><span class="work-type">AI video</span><h3>AI Storytelling Short</h3><p>A narrative-led AI video experiment.</p></div>
+          </article>
+          <article class="work-card" data-category="ai-video">
+            <div class="video-wrap"><video controls preload="none" playsinline poster="./ai-food-advert-concept.jpg" aria-label="AI food advert concept"><source src="./ai-food-advert-concept.mp4" type="video/mp4">Your browser does not support HTML video.</video></div>
+            <div class="work-info"><span class="work-type">AI video</span><h3>Food Advert Concept</h3><p>AI-assisted food and product advert concept.</p></div>
+          </article>
+        </div>
+
+        <div id="photoBlock">
+          <div class="portfolio-subhead">
+            <div><h3>AI photo transformations</h3><p>Portrait edits and pencil-sketch results.</p></div>
+          </div>
+          <div class="image-grid" id="photoWork">
+          <button class="image-card" data-category="ai-photo" data-full="./ai-edit-portrait-1.webp" aria-label="View AI portrait transformation 1"><img src="./ai-edit-portrait-1.webp" alt="AI portrait transformation showing a man in a formal suit" loading="lazy"><span>AI portrait edit</span></button>
+          <button class="image-card" data-category="ai-photo" data-full="./ai-edit-portrait-2.webp" aria-label="View AI portrait transformation 2"><img src="./ai-edit-portrait-2.webp" alt="AI portrait transformation showing a woman in a formal dress" loading="lazy"><span>AI portrait edit</span></button>
+          <button class="image-card" data-category="ai-photo" data-full="./sketch-01.webp" aria-label="View pencil sketch 1"><img src="./sketch-01.webp" alt="Pencil sketch portrait of a standing man" loading="lazy"><span>Pencil sketch</span></button>
+          <button class="image-card" data-category="ai-photo" data-full="./sketch-02.webp" aria-label="View pencil sketch 2"><img src="./sketch-02.webp" alt="Pencil sketch portrait of a woman wearing glasses" loading="lazy"><span>Pencil sketch</span></button>
+          <button class="image-card" data-category="ai-photo" data-full="./sketch-03.webp" aria-label="View pencil sketch 3"><img src="./sketch-03.webp" alt="Pencil sketch of three people standing together" loading="lazy"><span>Pencil sketch</span></button>
+          <button class="image-card" data-category="ai-photo" data-full="./sketch-04.webp" aria-label="View pencil sketch 4"><img src="./sketch-04.webp" alt="Pencil sketch portrait of two people" loading="lazy"><span>Pencil sketch</span></button>
+          <button class="image-card" data-category="ai-photo" data-full="./sketch-05.webp" aria-label="View pencil sketch 5"><img src="./sketch-05.webp" alt="Pencil sketch of a couple" loading="lazy"><span>Pencil sketch</span></button>
+          <button class="image-card" data-category="ai-photo" data-full="./sketch-06.webp" aria-label="View pencil sketch 6"><img src="./sketch-06.webp" alt="Pencil sketch portrait of a woman" loading="lazy"><span>Pencil sketch</span></button>
+          <button class="image-card" data-category="ai-photo" data-full="./sketch-07.webp" aria-label="View pencil sketch 7"><img src="./sketch-07.webp" alt="Pencil sketch portrait of a woman in traditional attire" loading="lazy"><span>Pencil sketch</span></button>
+          <button class="image-card" data-category="ai-photo" data-full="./sketch-08.webp" aria-label="View pencil sketch 8"><img src="./sketch-08.webp" alt="Pencil sketch of three people viewed from behind" loading="lazy"><span>Pencil sketch</span></button>
+          </div>
+        </div>
+
+        <div id="graphicBlock">
+          <div class="portfolio-subhead">
+            <div><h3>Graphic design</h3><p>Selected flyer and social media design samples.</p></div>
+          </div>
+          <div class="graphics-grid" id="graphicWork">
+          <button class="image-card graphic-card" data-category="graphics" data-full="./design-birthday.webp" aria-label="View birthday flyer design"><img src="./design-birthday.webp" alt="Birthday flyer design sample" loading="lazy"><span>Birthday flyer</span></button>
+          <button class="image-card graphic-card" data-category="graphics" data-full="./design-new-month.webp" aria-label="View new month flyer design"><img src="./design-new-month.webp" alt="New month social media flyer sample" loading="lazy"><span>Social media flyer</span></button>
+            <button class="image-card graphic-card" data-category="graphics" data-full="./design-social-media.webp" aria-label="View social media graphic design"><img src="./design-social-media.webp" alt="Promotional social media graphic sample" loading="lazy"><span>Promotional graphic</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-panel">
+          <div>
+            <span class="eyebrow">Have a project in mind?</span>
+            <h2>Let's turn your next idea into a <span class="accent">visual experience.</span></h2>
+            <p>Tell JAYCE MEDIA what you're planning. Send a message to discuss your project, requirements and next steps.</p>
+          </div>
+          <a class="btn btn-primary" href="https://wa.me/2347067167619?text=Hello%20JAYCE%20MEDIA%2C%20I%20have%20a%20project%20I%27d%20like%20to%20discuss." target="_blank" rel="noopener">Chat on WhatsApp <span class="arrow">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-brand"><img src="./jayce-media-logo.webp" alt="">JAYCE MEDIA</div>
+      <span>© <span id="year"></span> JAYCE MEDIA. Ideas Become Visual Experiences.</span>
+      <a href="https://wa.me/2347067167619" target="_blank" rel="noopener">Contact via WhatsApp ↗</a>
+    </div>
+  </footer>
+
+  <dialog id="lightbox" aria-label="Image preview">
+    <div class="dialog-close"><button type="button" id="closeLightbox">Close ✕</button></div>
+    <img id="lightboxImage" src="" alt="Expanded portfolio image">
+  </dialog>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.textContent = open ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    }));
+
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const filterItems = document.querySelectorAll('[data-category]');
+    const videoWork = document.getElementById('videoWork');
+    const photoBlock = document.getElementById('photoBlock');
+    const graphicBlock = document.getElementById('graphicBlock');
+    filterButtons.forEach(button => button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      filterButtons.forEach(item => {
+        const active = item === button;
+        item.classList.toggle('active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+      filterItems.forEach(item => {
+        item.hidden = filter !== 'all' && item.dataset.category !== filter;
+      });
+      videoWork.hidden = !['all', 'commercial', 'ai-video'].includes(filter);
+      photoBlock.hidden = !['all', 'ai-photo'].includes(filter);
+      graphicBlock.hidden = !['all', 'graphics'].includes(filter);
+    }));
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    document.querySelectorAll('.image-card').forEach(card => card.addEventListener('click', () => {
+      lightboxImage.src = card.dataset.full;
+      lightboxImage.alt = card.querySelector('img').alt;
+      lightbox.showModal();
+    }));
+    document.getElementById('closeLightbox').addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('click', event => {
+      if (event.target === lightbox) lightbox.close();
+    });
+
+    // Discover additional media files stored directly in the GitHub repository root.
+    // GitHub Pages URLs are detected automatically. For a custom domain, set GITHUB_REPO
+    // to "owner/repository" below.
+    (async function loadRootRepositoryMedia() {
+      const GITHUB_REPO = "";
+      const host = window.location.hostname;
+      const pathParts = window.location.pathname.split('/').filter(Boolean);
+      let owner = "", repo = "";
+      if (GITHUB_REPO.includes("/")) {
+        [owner, repo] = GITHUB_REPO.split("/", 2);
+      } else if (host.endsWith(".github.io")) {
+        owner = host.slice(0, -".github.io".length);
+        repo = host === owner + ".github.io" ? owner + ".github.io" : (pathParts[0] || "");
+      }
+      if (!owner || !repo) return;
+      const api = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/`;
+      try {
+        const response = await fetch(api, { headers: { Accept: "application/vnd.github+json" } });
+        if (!response.ok) return;
+        const entries = await response.json();
+        if (!Array.isArray(entries)) return;
+
+        const existing = new Set();
+        document.querySelectorAll('img[src], video source[src], video[poster]').forEach(el => {
+          const raw = el.getAttribute("src") || el.getAttribute("poster") || "";
+          if (raw) existing.add(decodeURIComponent(raw.split("/").pop()).toLowerCase());
+        });
+        const videoExtensions = /\.(mp4|webm|ogg|mov|m4v)$/i;
+        const imageExtensions = /\.(png|jpe?g|webp|gif|avif|svg)$/i;
+        const videos = entries.filter(file => file.type === "file" && videoExtensions.test(file.name) && !existing.has(file.name.toLowerCase()));
+        const images = entries.filter(file => file.type === "file" && imageExtensions.test(file.name) && !existing.has(file.name.toLowerCase()));
+        const titleFrom = name => name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+
+        videos.forEach(file => {
+          const name = file.name;
+          const category = /(ai|story|motiv|food|skin|concept)/i.test(name) ? "ai-video" : "commercial";
+          const card = document.createElement("article");
+          card.className = "work-card";
+          card.dataset.category = category;
+          const wrap = document.createElement("div");
+          wrap.className = "video-wrap";
+          const video = document.createElement("video");
+          video.controls = true;
+          video.preload = "none";
+          video.playsInline = true;
+          video.setAttribute("aria-label", titleFrom(name));
+          const source = document.createElement("source");
+          source.src = "./" + encodeURIComponent(name);
+          source.type = name.toLowerCase().endsWith(".webm") ? "video/webm" : "video/mp4";
+          video.appendChild(source);
+          wrap.appendChild(video);
+          const info = document.createElement("div");
+          info.className = "work-info";
+          const type = document.createElement("span");
+          type.className = "work-type";
+          type.textContent = category === "ai-video" ? "AI video" : "Commercial video";
+          const heading = document.createElement("h3");
+          heading.textContent = titleFrom(name);
+          const description = document.createElement("p");
+          description.textContent = "Video from the repository root.";
+          info.append(type, heading, description);
+          card.append(wrap, info);
+          videoWork.appendChild(card);
+        });
+
+        images.forEach(file => {
+          const name = file.name;
+          const category = /(design|graphic|flyer|social)/i.test(name) ? "graphics" : "ai-photo";
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "image-card" + (category === "graphics" ? " graphic-card" : "");
+          card.dataset.category = category;
+          card.dataset.full = "./" + encodeURIComponent(name);
+          card.setAttribute("aria-label", "View " + titleFrom(name));
+          const img = document.createElement("img");
+          img.src = "./" + encodeURIComponent(name);
+          img.alt = titleFrom(name);
+          img.loading = "lazy";
+          const label = document.createElement("span");
+          label.textContent = titleFrom(name);
+          card.append(img, label);
+          (category === "graphics" ? document.getElementById("graphicWork") : document.getElementById("photoWork")).appendChild(card);
+          card.addEventListener("click", () => {
+            lightboxImage.src = card.dataset.full;
+            lightboxImage.alt = img.alt;
+            lightbox.showModal();
+          });
+        });
+      } catch (error) {
+        console.warn("Could not load repository root media:", error);
+      }
+    })();
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
